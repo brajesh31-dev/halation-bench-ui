@@ -1,0 +1,12 @@
+{
+  "name": "@brajesh31-dev/halation-bench-ui-registration-compare",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "description": "Registration comparison for browser print proofing.",
+  "exports": "./registration-compare.js",
+  "files": [
+    "registration-compare.js"
+  ]
+}
