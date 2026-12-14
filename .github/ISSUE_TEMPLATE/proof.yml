@@ -1,0 +1,22 @@
+name: Proofing control bug
+description: Report a problem with a standalone control, gallery or package.
+title: "[Bug]: "
+body:
+  - type: dropdown
+    id: control
+    attributes:
+      label: Affected area
+      options:
+        - Registration Compare
+        - Density Wedge
+        - Crop Mask
+        - Gallery or package
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce, expected result, and observed behavior
+      description: Include version, browser, input and reduced-motion setting. Use sample proofs rather than uploading sensitive photos.
+    validations:
+      required: true
