@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /registration-compare
+      - /density-wedge
+      - /crop-mask
+    schedule:
+      interval: weekly
