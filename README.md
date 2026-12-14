@@ -4,11 +4,24 @@
 
 Three independent browser components styled as cinema print-room instruments. Compare a rough proof with a registered print, inspect a nine-step density wedge, or mask a centered 3:2 master to a different output ratio. All artwork is original vector line art. The code makes no claims about real film processing.
 
+[Live gallery](https://brajesh31-dev.github.io/halation-bench-ui/) · [Architecture](docs/ARCHITECTURE.md) · [Accessibility](ACCESSIBILITY.md) · [Release guide](RELEASE.md)
+
+## Contents
+
+- [Tools](#tools)
+- [Quickstart](#quickstart)
+- [Install from GitHub Packages](#install-from-github-packages)
+- [Artwork notice](NOTICE)
+
+## Tools
+
 | Tool | Standalone entry | Package name |
 | --- | --- | --- |
 | Registration comparison | [Demo source](registration-compare/index.html) | `@brajesh31-dev/halation-bench-ui-registration-compare` |
 | Density wedge | [Demo source](density-wedge/index.html) | `@brajesh31-dev/halation-bench-ui-density-wedge` |
 | Crop mask | [Demo source](crop-mask/index.html) | `@brajesh31-dev/halation-bench-ui-crop-mask` |
+
+## Quickstart
 
 Serve from the checkout with `python3 -m http.server 8080` and open `http://localhost:8080/`. Drag the seam on the work surface or adjust the labeled native range with arrow keys. A drag previews changes; only release commits. Escape or lost/cancelled contact restores the committed seam. Reduced motion retains the same result without movement and safelight response.
 
@@ -18,6 +31,18 @@ Import the desired module, then insert the element:
 <halation-compare></halation-compare>
 ```
 
-See [API and interaction](docs/API.md), [accessibility](ACCESSIBILITY.md), [verification](docs/VERIFICATION.md), and [integration links](llms.txt). There are no runtime dependencies. Pack each package locally without a registry, e.g. `npm pack ./registration-compare`; names above do not imply live publication.
+See [API and interaction](docs/API.md), [accessibility](ACCESSIBILITY.md), [verification](docs/VERIFICATION.md), and [integration links](llms.txt). There are no runtime dependencies. Use `npm pack ./registration-compare` to make a local archive independently of any hosted channel.
+
+## Install from GitHub Packages
+
+Authenticate the `@brajesh31-dev` scope for GitHub Packages and select the surface that you need:
+
+~~~sh
+npm install @brajesh31-dev/halation-bench-ui-registration-compare
+npm install @brajesh31-dev/halation-bench-ui-density-wedge
+npm install @brajesh31-dev/halation-bench-ui-crop-mask
+~~~
+
+The umbrella `@brajesh31-dev/halation-bench-ui` registers all three. In a server-rendered app, import the module on the client.
 
 Original work by Brajesh Kumar, under the [MIT License](LICENSE).
