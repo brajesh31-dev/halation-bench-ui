@@ -1,0 +1,9 @@
+# Halation Bench UI
+
+Self-contained cinema print proofing controls by Brajesh Kumar.
+
+- [Registration comparison](registration-compare/)
+- [Density wedge](density-wedge/)
+- [Crop mask](crop-mask/)
+- [API](docs/API.md)
+- [Verification](docs/VERIFICATION.md)
