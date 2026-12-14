@@ -1,0 +1,24 @@
+{
+  "name": "@brajesh31-dev/halation-bench-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "description": "Original native print proofing components for a safelight bench.",
+  "exports": {
+    ".": "./halation-bench-ui.js",
+    "./compare": "./registration-compare/registration-compare.js",
+    "./density": "./density-wedge/density-wedge.js",
+    "./crop": "./crop-mask/crop-mask.js"
+  },
+  "files": [
+    "halation-bench-ui.js",
+    "registration-compare/registration-compare.js",
+    "density-wedge/density-wedge.js",
+    "crop-mask/crop-mask.js"
+  ],
+  "scripts": {
+    "test": "node --test tests/package.test.mjs",
+    "test:browser": "node tests/chromium.mjs"
+  }
+}
