@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof ticket · Halation Bench UI</title>
+<link rel="stylesheet" href="./ticket.css">
+<script type="module" src="./ticket.js"></script>
+</head>
+<body><main>
+<header><a href="../../">Back to Halation Bench</a><p class="eyebrow">Halation Bench / 01</p><h1>Proof ticket</h1><p>Compare two passes of the sample plate, choose a framing mask, then keep the committed settings as a printable reference.</p></header>
+<div class="controls"><section aria-labelledby="compare-heading"><h2 id="compare-heading">1. Register the plate</h2><p>Drag across the plate to inspect. The ticket updates after you release; Escape cancels an active drag.</p><halation-compare></halation-compare></section>
+<section aria-labelledby="crop-heading"><h2 id="crop-heading">2. Choose a crop</h2><p>Select the intended print frame. This changes the ticket, not the sample artwork.</p><halation-crop></halation-crop></section></div>
+<section aria-labelledby="ticket-heading"><p class="eyebrow">Committed settings</p><h2 id="ticket-heading">3. Review your ticket</h2><output id="ticket" role="status" aria-live="polite" aria-atomic="true">Registration 50% · Standard crop</output>
+<p>The preset is held in this page only. Printing is optional and nothing is uploaded.</p><div class="actions"><button id="restore" type="button">Restore sample settings</button><button id="print" type="button">Print ticket</button></div></section>
+</main></body></html>
