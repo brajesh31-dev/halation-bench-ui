@@ -1,3 +1,14 @@
 # Halation Bench UI
 
-See [llms.txt](llms.txt) for the integration index.
+Native simulated cinema print proofing controls by Brajesh Kumar. The three controls can be registered independently or through the umbrella. The example uses accepted events and keeps state on the page; no uploads are needed.
+
+- [Registration comparison](registration-compare/)
+- [Density wedge](density-wedge/)
+- [Crop mask](crop-mask/)
+- [Quickstart](QUICKSTART.md)
+- [API](docs/API.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Integration](docs/INTEGRATION.md)
+- [Proof ticket](examples/proof-ticket/index.html)
+- [Verification](docs/VERIFICATION.md)
+- [Release channels](RELEASE.md)
