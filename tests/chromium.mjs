@@ -4,7 +4,7 @@ import {mkdir,readFile} from 'node:fs/promises';
 import {join,resolve,sep} from 'node:path';
 import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
-const root=resolve('.');
+const root=resolve('dist');
 const server=createServer(async(req,res)=>{
  try{
   const route=new URL(req.url,'http://127.0.0.1').pathname;
@@ -77,7 +77,26 @@ try{
  assert.equal(await phone.locator('.proof-clip').getAttribute('width'),String(value*5.4));
  assert.equal(await phone.locator('.plate').getAttribute('transform'),'translate(0 0)');
  if(proof)await phone.screenshot({path:join(proof,'registration-mobile-reduced.png')});
- for(const path of ['/','/registration-compare/','/density-wedge/','/crop-mask/'])assert.equal((await fetch(base+path)).status,200);
+ await p.goto(base+'/examples/proof-ticket/');
+ const ticket=p.locator('#ticket'),hostCompare=p.locator('halation-compare'),hostCrop=p.locator('halation-crop');
+ await hostCompare.getByRole('slider').waitFor();
+ assert.equal(await ticket.textContent(),'Registration 50% · Standard crop');
+ const hostBox=await hostCompare.locator('svg').boundingBox(),hx=hostBox.x+hostBox.width*.52,hy=hostBox.y+hostBox.height*.52;
+ await p.mouse.move(hx,hy);await p.mouse.down();await p.mouse.move(hx+hostBox.width*.22,hy,{steps:5});
+ assert.equal(await ticket.textContent(),'Registration 50% · Standard crop');
+ await p.keyboard.press('Escape');await p.mouse.up();
+ await hostCompare.getByRole('slider').focus();await p.keyboard.press('ArrowRight');
+ assert.equal(await ticket.textContent(),'Registration 51% · Standard crop');
+ await hostCrop.getByRole('combobox').selectOption('scope');
+ assert.equal(await ticket.textContent(),'Registration 51% · Scope crop');
+ await p.evaluate(()=>{window.ticketEvents=0;document.addEventListener('halation-change',()=>window.ticketEvents++);document.addEventListener('halation-crop-change',()=>window.ticketEvents++)});
+ await p.getByRole('button',{name:'Restore sample settings'}).click();
+ assert.equal(await p.evaluate(()=>window.ticketEvents),0);
+ assert.equal(await ticket.textContent(),'Registration 50% · Standard crop');
+ await m.goto(base+'/examples/proof-ticket/');
+ await m.getByRole('button',{name:'Restore sample settings'}).waitFor();
+ assert.equal(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ for(const path of ['/','/registration-compare/','/density-wedge/','/crop-mask/','/examples/proof-ticket/'])assert.equal((await fetch(base+path)).status,200);
  assert.deepEqual(errors,[]);
- console.log('Chromium passed: four routes, true clipped registration proof, native keys, pointer previews/cancel/commit, density clipping, crop math, 390 px touch cancellation and reduced pose.');
+ console.log('Chromium passed: five built routes, true clipped registration proof, native keys, pointer previews/cancel/commit, density clipping, crop math, 390 px touch cancellation and reduced pose.');
 }finally{await browser.close();server.close();}
