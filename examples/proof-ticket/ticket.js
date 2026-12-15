@@ -4,7 +4,7 @@ import '../../crop-mask/crop-mask.js';
 const compare = document.querySelector('halation-compare');
 const crop = document.querySelector('halation-crop');
 const output = document.querySelector('#ticket');
-const captions = {standard: 'Standard', cinema: 'Cinema', square: 'Square', portrait: 'Portrait'};
+const captions = {standard: 'Standard', scope: 'Scope', square: 'Square', portrait: 'Portrait'};
 function render() {
   const text = `Registration ${compare.value}% · ${captions[crop.value] ?? crop.value} crop`;
   if (output.value !== text) output.value = text;
